@@ -1,0 +1,119 @@
+<div class="comment-form">
+
+  <h3>
+    {{ newComment.parentCommentId ? 'Ответ на комментарий' : 'Добавить комментарий' }}
+  </h3>
+
+  <div *ngIf="newComment.parentCommentId"
+       class="reply-info">
+
+    Ответ для: {{ newComment.parentCommentId }}
+
+    <button type="button"
+            (click)="cancelReply.emit()">
+      ✖
+    </button>
+
+  </div>
+
+  <form  #commentForm="ngForm" (ngSubmit)="submitComment.emit()">
+
+    <input type="text"
+           name="author"
+           #author="ngModel"
+           [(ngModel)]="newComment.author"
+           placeholder="Ваше имя"
+           required
+           minlength="2"
+           maxlength="50">
+
+    <div class="error"
+         *ngIf="author.invalid && author.touched">
+      <span *ngIf="author.errors?.['required']">
+        Укажите имя.
+      </span>
+      <span *ngIf="author.errors?.['minlength']">
+        Минимум 2 символа.
+      </span>
+      <span *ngIf="author.errors?.['maxlength']">
+        Максимум 50 символов.
+      </span>
+      <span *ngIf="author.errors?.['pattern']">
+        Недопустимые символы.
+      </span>
+    </div>
+
+
+    <input type="email"
+           name="email"
+           #email="ngModel"
+           [(ngModel)]="newComment.email"
+           placeholder="Ваш Email"
+           pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+           required
+           email>
+    <div class="error"
+         *ngIf="email.invalid && email.touched">
+      Укажите корректный Email.
+    </div>
+
+    <textarea name="text"
+              #commentText="ngModel"
+              [(ngModel)]="newComment.text"
+              placeholder="Напишите комментарий..."
+              rows="4"
+              required
+              minlength="3"
+              maxlength="5000">
+    </textarea>
+
+    <div class="error"
+         *ngIf="commentText.invalid &&
+                commentText.touched">
+      Комментарий должен содержать от 3 до 5000 символов.
+    </div>
+
+    <div class="file-upload">
+
+      <label for="attachment">
+        📎 Прикрепить файл
+      </label>
+
+      <input type="file"
+             id="attachment"
+
+             multiple
+             accept=".txt,.jpg,.jpeg,.png,.gif"
+             (change)="fileSelected.emit($event)">
+
+      <div class="error" *ngIf="fileError">
+        {{ fileError }}
+      </div>
+
+      <div *ngIf="selectedFiles.length > 0"
+           class="selected-file">
+
+        <div *ngFor="let file of selectedFiles">
+
+          <span>📄 {{ file.name }}</span>
+
+          <button type="button"
+                  (click)="removeFile.emit(file)">
+            ✖
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <button type="submit">
+
+      {{ newComment.parentCommentId ? 'Отправить ответ' : 'Отправить комментарий' }}
+
+    </button>
+
+  </form>
+
+</div>

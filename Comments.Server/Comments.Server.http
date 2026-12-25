@@ -1,0 +1,10 @@
+@Comments.Server_HostAddress = http://localhost:5002
+
+Get {{Comments.Server_HostAddress}}/comments/
+Content-Type: application/json
+
+
+Get {{Comments.Server_HostAddress}}/captcha/
+Content-Type: application/json
+
+###

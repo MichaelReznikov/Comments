@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="comments.client/comments.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="Comments.Server/Comments.Server.csproj" />
+</Solution>

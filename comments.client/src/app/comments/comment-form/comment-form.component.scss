@@ -1,0 +1,247 @@
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.comment-form {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(30, 50, 80, 0.06);
+  font-family: Arial, sans-serif;
+}
+
+  /* Заголовок */
+  .comment-form h3 {
+    margin: 0 0 20px;
+    color: #1e293b;
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+/* Информация об ответе */
+.reply-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 12px 15px;
+  background: #eff6ff;
+  border-left: 3px solid #3b82f6;
+  border-radius: 8px;
+  color: #1d4ed8;
+  font-size: 13px;
+}
+
+  .reply-info button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 27px;
+    height: 27px;
+    border: none;
+    border-radius: 7px;
+    background: #dbeafe;
+    color: #2563eb;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+    .reply-info button:hover {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+/* Форма */
+.comment-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Поля ввода */
+.comment-form input[type="text"],
+.comment-form input[type="email"],
+.comment-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #dbe2ec;
+  border-radius: 9px;
+  outline: none;
+  background: #f8fafc;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.comment-form input[type="text"],
+.comment-form input[type="email"] {
+  height: 46px;
+}
+
+.comment-form textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+  .comment-form input::placeholder,
+  .comment-form textarea::placeholder {
+    color: #94a3b8;
+  }
+
+  .comment-form input:focus,
+  .comment-form textarea:focus {
+    background: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.11);
+  }
+
+/* Загрузка файлов */
+.file-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+  .file-upload label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1px dashed #93b4ed;
+    border-radius: 9px;
+    background: #f0f6ff;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+    .file-upload label:hover {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+
+  /* Скрываем стандартный input file */
+  .file-upload input[type="file"] {
+    display: none;
+  }
+
+/* Список выбранных файлов */
+.selected-file {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+  .selected-file > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+  }
+
+    .selected-file > div:hover {
+      background: #f1f5f9;
+    }
+
+  .selected-file span {
+    min-width: 0;
+    overflow: hidden;
+    color: #475569;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .selected-file button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 27px;
+    height: 27px;
+    border: none;
+    border-radius: 6px;
+    background: #fee2e2;
+    color: #dc2626;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+    .selected-file button:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+/* Кнопка отправки */
+.comment-form form > button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.2);
+  transition: all 0.2s ease;
+}
+
+  .comment-form form > button[type="submit"]:hover {
+    background: linear-gradient(135deg, #1d4ed8, #4338ca);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .comment-form form > button[type="submit"]:active {
+    transform: scale(0.98);
+  }
+
+/* Адаптация для мобильных */
+@media (max-width: 600px) {
+  .comment-form {
+    padding: 17px;
+    border-radius: 12px;
+  }
+
+    .comment-form h3 {
+      font-size: 17px;
+    }
+
+    .comment-form form {
+      gap: 12px;
+    }
+
+      .comment-form form > button[type="submit"] {
+        width: 100%;
+      }
+
+  .file-upload label {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

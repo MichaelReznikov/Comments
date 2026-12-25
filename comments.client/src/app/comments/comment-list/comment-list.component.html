@@ -1,0 +1,21 @@
+<div class="comment-list">
+
+  <div class="comment-list-header" *ngIf="comments?.length">
+    <h3>Комментарии</h3>
+    <span class="comment-count">{{ comments.length }}</span>
+  </div>
+
+  <app-comment-item *ngFor="let comment of comments"
+                    [comment]="comment"
+                    (reply)="reply.emit($event)">
+  </app-comment-item>
+
+  <div class="empty-comments" *ngIf="!comments?.length">
+    <div class="empty-icon">
+      <span>💬</span>
+    </div>
+    <strong>Пока нет комментариев</strong>
+    <p>Будьте первым, кто оставит комментарий!</p>
+  </div>
+
+</div>

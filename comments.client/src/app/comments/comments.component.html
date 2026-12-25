@@ -1,0 +1,49 @@
+<div class="comments-container">
+
+  <h2>Комментарии</h2>
+
+  <div class="comment-sort">
+
+    <label for="sortField">Сортировать по:</label>
+
+    <select id="sortField"
+            [(ngModel)]="sortField"
+            (change)="sortComments()">
+
+      <option value="UserName">User Name</option>
+      <option value="Email">E-mail</option>
+      <option value="CreatedDate">Дата добавления</option>
+
+    </select>
+
+    <select id="sortDirection"
+            [(ngModel)]="sortDirection"
+            (change)="sortComments()">
+
+      <option value="asc">По возрастанию</option>
+      <option value="desc">По убыванию</option>
+
+    </select>
+
+  </div>
+
+  <app-comment-list [comments]="comments()"
+                    (reply)="replyTo($event)">
+  </app-comment-list>
+
+  <app-comment-form [newComment]="newComment()"
+                    [fileError]="fileError"
+                    [selectedFiles]="selectedFiles()"
+                    (submitComment)="addComment()"
+                    (fileSelected)="onFileSelected($event)"
+                    (removeFile)="removeFile($event)"
+                    (cancelReply)="cancelReply()">
+  </app-comment-form>
+
+</div>
+
+<app-comment-captcha [captchaImage]="captchaImage()"
+                     [captchaCode]="captchaCode"
+                     (captchaCodeChange)="onCaptchaChange($event)"
+                     (refresh)="refreshCaptcha()">
+</app-comment-captcha>

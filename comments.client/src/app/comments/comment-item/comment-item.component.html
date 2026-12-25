@@ -1,0 +1,67 @@
+<div class="comment-item">
+
+  <div class="comment">
+
+    <div class="avatar">
+      {{ comment.email.charAt(0).toUpperCase() }}
+    </div>
+
+    <div class="comment-content">
+
+      <div class="comment-header">
+
+        <strong>{{ comment.userName }}</strong>
+
+        <span>
+          {{ comment.createdDate | date:'dd.MM.yyyy HH:mm' }}
+        </span>
+
+      </div>
+
+      <p [innerHTML]="comment.commentText | safeHtml"></p>
+
+      <div *ngIf="comment.attachments?.length">
+
+        <div *ngFor="let file of comment.attachments">
+
+          <a [href]="file.url"
+             *ngIf="/\.(jpg|jpeg|gif|png)$/i.test(file.fileName)"
+             [attr.data-lightbox]="'comment-' + comment.id "
+             [attr.data-title]="file.fileName"
+             [attr.target]="null">
+            <img [src]="file.url"
+                 [alt]="file.fileName"
+                 class="comment-image">
+
+          </a>
+          <a [href]="file.url"
+             *ngIf="!/\.(jpg|jpeg|gif|png)$/i.test(file.fileName)"
+             [attr.target]="'_blank'">
+            📄 {{ file.fileName }}
+            
+          </a>
+
+        </div>
+
+      </div>
+
+      <button type="button"
+              (click)="reply.emit(comment)">
+
+        Ответить
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="comment-replies"
+       *ngIf="comment.replies?.length">
+
+    <app-comment-item *ngFor="let reply of comment.replies"
+                      [comment]="reply"
+                      (reply)="this.reply.emit($event)">
+    </app-comment-item>
+
+  </div>

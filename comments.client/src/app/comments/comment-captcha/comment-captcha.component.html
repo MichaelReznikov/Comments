@@ -1,0 +1,28 @@
+<div class="captcha">
+
+  <div class="captcha-image-wrapper">
+    <img [src]="captchaImage" alt="CAPTCHA">
+
+    <button type="button"
+            class="captcha-refresh"
+            (click)="refresh.emit()">
+      <span class="refresh-icon">↻</span>
+      Обновить
+    </button>
+  </div>
+
+  <label for="captchaCode">
+    Введите символы с картинки <span>*</span>
+  </label>
+
+  <input id="captchaCode"
+         type="text"
+         [ngModel]="captchaCode"
+         (ngModelChange)="captchaCodeChange.emit($event)"
+         required
+         minlength="6"
+         maxlength="6"
+         autocomplete="off"
+         placeholder="Введите код">
+
+</div>
