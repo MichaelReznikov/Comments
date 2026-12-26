@@ -16,6 +16,6 @@ public class AppDbContext : DbContext
         DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseSqlServer(
-      @"Server=(localdb)\MSSQLLocalDB;Database=MyDatabase;Trusted_Connection=True;TrustServerCertificate=True;");
+      @"Server=tcp:comments.database.windows.net,1433;Initial Catalog=Comments;Persist Security Info=False;User ID=Lloyder;Password=f2BpA24SpVF@@Qe;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;");
     }
 }

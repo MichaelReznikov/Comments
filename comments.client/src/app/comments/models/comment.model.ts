@@ -14,6 +14,7 @@ export interface Comment {
   email: string;
   commentText: string;
   createdDate: Date | string;
+  homePage?: string;
 
   attachments?: Attachment[];
   replies?: Comment[];
@@ -23,6 +24,7 @@ export interface NewComment {
   parentCommentId: string | null;
   author: string;
   email: string;
-  text: string;
+  text: string; 
   attachments?: Attachment[];
+  homePage?: string;
 }

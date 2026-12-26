@@ -47,7 +47,6 @@ export class CommentsComponent {
 
   ngOnInit() {
     this.loadComments();
-    console.log(this.comments());
     this.refreshCaptcha();
      lightbox.option({
       resizeDuration: 200,
@@ -115,7 +114,8 @@ export class CommentsComponent {
       commentText: text,
       createdDate: new Date().toISOString(),
       attachments: this.newComment().attachments,
-      parentId: this.newComment().parentCommentId || null
+      parentId: this.newComment().parentCommentId || null,
+      homePage: this.newComment().homePage
     };
 
     this.http.post('/captcha', {

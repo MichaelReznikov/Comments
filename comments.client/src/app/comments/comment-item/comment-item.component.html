@@ -3,7 +3,8 @@
   <div class="comment">
 
     <div class="avatar">
-      {{ comment.email.charAt(0).toUpperCase() }}
+      <a *ngIf="comment.homePage" [href]="comment.homePage" target="_blank">{{ comment.email.charAt(0).toUpperCase() }}</a>
+      <span *ngIf="!comment.homePage">{{ comment.email.charAt(0).toUpperCase() }}</span>
     </div>
 
     <div class="comment-content">

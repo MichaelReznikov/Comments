@@ -39,7 +39,8 @@ export class CommentFormComponent {
       author: this.newComment.author.trim(),
       email: this.newComment.email.trim(),
       text: this.newComment.text.trim(),
-      files: this.selectedFiles
+      files: this.selectedFiles,
+      homePage: this.newComment.homePage?.trim()
     };
 
     if (!data.author || !data.email || !data.text) {

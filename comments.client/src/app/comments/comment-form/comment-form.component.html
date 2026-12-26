@@ -16,7 +16,20 @@
 
   </div>
 
-  <form  #commentForm="ngForm" (ngSubmit)="submitComment.emit()">
+  <form #commentForm="ngForm" (ngSubmit)="submitComment.emit()">
+
+    <input type="text"
+           name="homePage"
+           #homePage="ngModel"
+           [(ngModel)]="newComment.homePage"
+           pattern="https?:\/\/[^\s]+"
+           placeholder="Ссылка на домашнюю страницу"
+           required>
+    <div class="error"
+         *ngIf="homePage.invalid && homePage.touched">
+      Укажите корректую ссылку на домашнюю страницу.
+    </div>
+
 
     <input type="text"
            name="author"
@@ -81,7 +94,6 @@
 
       <input type="file"
              id="attachment"
-
              multiple
              accept=".txt,.jpg,.jpeg,.png,.gif"
              (change)="fileSelected.emit($event)">
