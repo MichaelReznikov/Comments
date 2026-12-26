@@ -9,7 +9,7 @@ namespace Comments.Server.Services
         private const string Chars =
             "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
-       
+        [Obsolete]
         public (string Code, byte[] Image) Generate()
         {
             string code = new string(
