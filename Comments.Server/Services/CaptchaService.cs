@@ -1,62 +1,81 @@
-﻿using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
-using SixLabors.ImageSharp.Processing;
-using SixLabors.ImageSharp.Drawing.Processing;
-using SixLabors.Fonts;
+﻿
+using SkiaSharp;
 using System.Security.Cryptography;
 
 namespace Comments.Server.Services
 {
     public class CaptchaService
     {
-        private const string Chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        private const string Chars =
+            "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
+       
         public (string Code, byte[] Image) Generate()
         {
             string code = new string(
                 Enumerable.Range(0, 6)
-                    .Select(_ => Chars[RandomNumberGenerator.GetInt32(Chars.Length)])
+                    .Select(_ =>
+                        Chars[RandomNumberGenerator.GetInt32(Chars.Length)])
                     .ToArray());
 
-            using var image = new Image<Rgba32>(220, 70);
+            var info = new SKImageInfo(
+                220, 70,
+                SKColorType.Rgba8888,
+                SKAlphaType.Premul);
 
-            image.Mutate(ctx =>
+            using var surface = SKSurface.Create(info);
+            var canvas = surface.Canvas;
+
+            canvas.Clear(SKColors.White);
+
+            // Рисуем случайные линии
+            using var linePaint = new SKPaint
             {
-                ctx.Fill(Color.White);
+                Color = SKColors.LightGray,
+                StrokeWidth = 2f,
+                IsAntialias = true,
+                Style = SKPaintStyle.Stroke
+            };
 
-                var font = SystemFonts.CreateFont("Arial", 34, FontStyle.Bold);
+            for (int i = 0; i < 10; i++)
+            {
+                float x1 = RandomNumberGenerator.GetInt32(220);
+                float y1 = RandomNumberGenerator.GetInt32(70);
+                float x2 = RandomNumberGenerator.GetInt32(220);
+                float y2 = RandomNumberGenerator.GetInt32(70);
 
-                for (int i = 0; i < code.Length; i++)
-                {
-                    ctx.DrawText(
-                        code[i].ToString(),
-                        font,
-                        Color.DarkBlue,
-                        new PointF(15 + i * 32, 12));
-                }
+                canvas.DrawLine(x1, y1, x2, y2, linePaint);
+            }
 
-                var pen = Pens.Solid(Color.LightGray, 2f);
+            // Рисуем символы CAPTCHA
+            using var typeface = SKTypeface.FromFamilyName(
+                "Arial",
+                SKFontStyle.Bold);
 
-                for (int i = 0; i < 10; i++)
-                {
-                    var points = new[]
-                    {
-                        new PointF(
-                            RandomNumberGenerator.GetInt32(220),
-                            RandomNumberGenerator.GetInt32(70)),
-                        new PointF(
-                            RandomNumberGenerator.GetInt32(220),
-                            RandomNumberGenerator.GetInt32(70))
-                    };
+            using var textPaint = new SKPaint();
 
-                    ctx.DrawLine(pen, points); // або ctx.DrawLines(pen, points)
-                }
-            });
+            textPaint.Color = SKColors.DarkBlue;
+            textPaint.TextSize = 34;
+            textPaint.Typeface = SKTypeface.FromFamilyName(
+                "Arial",
+                SKFontStyle.Bold);
+            textPaint.IsAntialias = true;
 
-            using var ms = new MemoryStream();
-            image.SaveAsPng(ms);
+            for (int i = 0; i < code.Length; i++)
+            {
+                canvas.DrawText(
+                    code[i].ToString(),
+                    15 + i * 32,
+                    48,
+                    textPaint);
+            }
 
-            return (code, ms.ToArray());
+            // Сохраняем PNG
+            using var snapshot = surface.Snapshot();
+            using var data = snapshot.Encode(
+                SKEncodedImageFormat.Png, 100);
+
+            return (code, data.ToArray());
         }
     }
 }
