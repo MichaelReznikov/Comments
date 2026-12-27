@@ -11,9 +11,11 @@ builder.Services.AddControllers();
 
 var factory = new ConnectionFactory
 {
-    HostName = "localhost",
-    UserName = "guest",
-    Password = "guest"
+    HostName = "20.165.190.64",
+    Port = 5672,
+    UserName = "Lloyder",
+    Password = "f2BpA24SpVF@@Qe",
+    VirtualHost = "/"
 };
 
 var connection = await factory.CreateConnectionAsync();
