@@ -23,8 +23,7 @@
            #homePage="ngModel"
            [(ngModel)]="newComment.homePage"
            pattern="https?:\/\/[^\s]+"
-           placeholder="Ссылка на домашнюю страницу"
-           required>
+           placeholder="Ссылка на домашнюю страницу">
     <div class="error"
          *ngIf="homePage.invalid && homePage.touched">
       Укажите корректую ссылку на домашнюю страницу.

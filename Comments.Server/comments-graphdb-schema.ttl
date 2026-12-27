@@ -1,0 +1,132 @@
+
+@prefix ex:   <http://example.org/schema#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+# ==========================================
+# Ontology
+# ==========================================
+
+ex:DatabaseSchema
+    a owl:Ontology ;
+    rdfs:label "Comments Database Schema"@en ;
+    rdfs:comment "RDF schema for User, Comment and Attachment models."@en .
+
+# ==========================================
+# Classes
+# ==========================================
+
+ex:User
+    a owl:Class ;
+    rdfs:label "User"@en .
+
+ex:Comment
+    a owl:Class ;
+    rdfs:label "Comment"@en .
+
+ex:Attachment
+    a owl:Class ;
+    rdfs:label "Attachment"@en .
+
+# ==========================================
+# User properties
+# ==========================================
+
+ex:userId
+    a owl:DatatypeProperty ;
+    rdfs:domain ex:User ;
+    rdfs:range xsd:string ;
+    rdfs:comment "User identifier (GUID)."@en .
+
+ex:email
+    a owl:DatatypeProperty ;
+    rdfs:domain ex:User ;
+    rdfs:range xsd:string .
+
+ex:name
+    a owl:DatatypeProperty ;
+    rdfs:domain ex:User ;
+    rdfs:range xsd:string .
+
+ex:homePage
+    a owl:DatatypeProperty ;
+    rdfs:domain ex:User ;
+    rdfs:range xsd:anyURI ;
+    rdfs:comment "Optional homepage URL."@en .
+
+# ==========================================
+# Comment properties
+# ==========================================
+
+ex:commentId
+    a owl:DatatypeProperty ;
+    rdfs:domain ex:Comment ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Comment identifier (GUID)."@en .
+
+ex:commentText
+    a owl:DatatypeProperty ;
+    rdfs:domain ex:Comment ;
+    rdfs:range xsd:string .
+
+ex:createdDate
+    a owl:DatatypeProperty ;
+    rdfs:domain ex:Comment ;
+    rdfs:range xsd:dateTime .
+
+ex:parentId
+    a owl:DatatypeProperty ;
+    rdfs:domain ex:Comment ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Optional parent comment identifier (GUID)."@en .
+
+ex:author
+    a owl:ObjectProperty ;
+    rdfs:domain ex:Comment ;
+    rdfs:range ex:User ;
+    rdfs:comment "User who created the comment."@en .
+
+ex:parentComment
+    a owl:ObjectProperty ;
+    rdfs:domain ex:Comment ;
+    rdfs:range ex:Comment ;
+    rdfs:comment "Parent comment in the comment hierarchy."@en .
+
+# ==========================================
+# Attachment properties
+# ==========================================
+
+ex:attachmentId
+    a owl:DatatypeProperty ;
+    rdfs:domain ex:Attachment ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Attachment identifier (GUID)."@en .
+
+ex:fileName
+    a owl:DatatypeProperty ;
+    rdfs:domain ex:Attachment ;
+    rdfs:range xsd:string .
+
+ex:url
+    a owl:DatatypeProperty ;
+    rdfs:domain ex:Attachment ;
+    rdfs:range xsd:anyURI ;
+    rdfs:comment "Optional URL of the attachment."@en .
+
+ex:fileContent
+    a owl:DatatypeProperty ;
+    rdfs:domain ex:Attachment ;
+    rdfs:range xsd:base64Binary .
+
+ex:contentType
+    a owl:DatatypeProperty ;
+    rdfs:domain ex:Attachment ;
+    rdfs:range xsd:string .
+
+ex:belongsToComment
+    a owl:ObjectProperty ;
+    rdfs:domain ex:Attachment ;
+    rdfs:range ex:Comment ;
+    rdfs:comment "Comment to which the attachment belongs."@en .

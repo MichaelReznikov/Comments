@@ -1,12 +1,29 @@
 using Comments.Server.Interfaces;
 using Comments.Server.Services;
 using Microsoft.EntityFrameworkCore;
+using RabbitMQ.Client;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
+
+var factory = new ConnectionFactory
+{
+    HostName = "localhost",
+    UserName = "guest",
+    Password = "guest"
+};
+
+var connection = await factory.CreateConnectionAsync();
+
+builder.Services.AddSingleton<IConnection>(connection);
+
+builder.Services.AddSingleton<RabbitMqPublisher>();
+
+builder.Services.AddHostedService<RabbitMqConsumer>();
+
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddScoped<ICommentService, CommentService>(); 

@@ -1,5 +1,6 @@
 ﻿using Comments.Server.Interfaces;
 using Comments.Server.Models;
+using Comments.Server.Services;
 using Comments.Server.ViewModel;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,10 +11,11 @@ namespace Comments.Server.Controllers
     public class CommentController : Controller
     {
         private readonly ICommentService _commentService;
-
-        public CommentController(ICommentService commentService)
+        private readonly RabbitMqPublisher _publisher;
+        public CommentController(ICommentService commentService, RabbitMqPublisher publisher)
         {
             _commentService = commentService;
+            _publisher = publisher;
         }
 
         public IActionResult Index()
@@ -47,11 +49,7 @@ namespace Comments.Server.Controllers
         [HttpPost]
         public async Task<IActionResult> AddComment([FromBody] CommentViewModel comment)
         {
-            var result = await _commentService.AddComment(comment);
-            if (!result)
-            {
-                return BadRequest();
-            }
+            await _publisher.PublishAsync(comment);
 
             return Ok();
         }
